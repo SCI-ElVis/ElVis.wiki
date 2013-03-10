@@ -1,6 +1,9 @@
-= Requirements =
-ElVis must support the following:
 
- * Modular usage --- mesh only, vis only, or both.
+The current version of ElVis
 
-= Design =
+# Requirements 
+
+ 1. Modular usage --- mesh only, vis only, or both.
+
+# Design 
+
