@@ -18,8 +18,16 @@ The primary functionality of the pre-process module is the visualization of and 
 The Pre-Process module will consist of a core library, which contains all of the data associated with a model, and one or more visualization modules.  All visualization modules will use OpenGL as their base visualization system.  The specific OpenGL implementation used is not defined.
 
 
-### ElVis Visualization Module
-This mode is similar to that which already exists---a cuda and OptiX interface for visualizing a model's fields on a desktop.
+### Post-Process Module
+The primary purpose of the post-process module is to visualize meshes and fields.
+The post-process module exists in a library separate from the Pre-Process module.  This allows for users who only with the pre-process module to compile ElVis without the external requirements of the post-process module.  The post-process module logically extends the pre-process module and will contain all of the functionality present in the pre-process module.
+
+The post-process module is similar in many ways to the existing ElVis functionality, which consists a cuda and OptiX interface for visualizing a model's fields on a desktop.  The primary difference will be in the way that the model is represented.  The goal of this module will be to reduce the programming burden on the extension developer by moving as much logic as possible to ElVis.  
+
+The post-process module will
+  * Define a common GPU structure for meshes that will allow the entire mesh to be stored and manipulated using only the API calls from the pre-process module.
+     * One exception - curved faces will require custom plugin support, as curved faces can be represented with different basis functions.  
+  * Provide OpenGL/OptiX interoperability.
 
 ## Design 
 In this section, the term pre-process involves working with the model's mesh without considering the field, and post-process is working with the mesh and field.
