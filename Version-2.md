@@ -3,6 +3,8 @@ The current version of ElVis is designed specifically for the pixel-exact visual
 ## Requirements 
 The primary change in this feature is the separation of ElVis into two portions: the Pre-Process module, which handles visualization and interaction with a high-order mesh; and a Post-Process module, which handles visualization and interaction with a high-order mesh associated with one or more fields.  This is to accommodate users who wish to examine their meshes without the overhead of creating the cudas and OptiX code ElVis currently requires. 
 
+Qt gui will support both.
+
 ### Pre-Process Module
 The primary functionality of the pre-process module is the visualization of and interaction with a high-order finite element mesh.  Supported meshes must have the following characteristics:
   * Consist only of the following element types:
