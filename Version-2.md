@@ -6,6 +6,9 @@ The current version of ElVis is designed specifically for the pixel-exact visual
 Users wish to use ElVis as a high-order mesh-visualization and interaction system.  In this mode, ElVis will allow the user to interact with data inputs, but will not provide any field visualization capabilities.
 
   * Support OpenGL as the visualization system.  Cuda and OptiX will not be required.
- 
+
+## ElVis Visualization Module
+This mode is similar to that which already exists---a cuda and OptiX interface for visualizing a model's fields on a desktop.
+
 # Design 
 
