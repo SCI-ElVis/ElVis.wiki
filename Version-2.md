@@ -11,4 +11,12 @@ Users wish to use ElVis as a high-order mesh-visualization and interaction syste
 This mode is similar to that which already exists---a cuda and OptiX interface for visualizing a model's fields on a desktop.
 
 # Design 
+In this section, the term pre-process involves working with the model's mesh without considering the field, and post-process is working with the mesh and field.
 
+## Project Restructuring
+Divide the ElVis core into two components, the pre-process core and the post-process core.  
+  * Pre-Process Core
+    * The pre-process core is capable of viewing meshes and exposing user-interaction to the mesh.  
+  * Post-Process Core.  This core contains all functionality of the pre-process core, with the following additions:
+    * Ability to load a field for the mesh.
+    * Ability to visualize the field using Cuda/OptiX/OpenGL.
