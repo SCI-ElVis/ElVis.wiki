@@ -30,19 +30,11 @@ The post-process module will
   * Provide OpenGL/OptiX interoperability.
 
 ## Design 
-In this section, the term pre-process involves working with the model's mesh without considering the field, and post-process is working with the mesh and field.
 
 ### Project Restructuring
-Divide the ElVis core into two components, the pre-process core and the post-process core.  
-  * Pre-Process Core
-    * The pre-process core is capable of viewing meshes and exposing user-interaction to the mesh.  
-  * Post-Process Core.  This core contains all functionality of the pre-process core, with the following additions:
-    * Ability to load a field for the mesh.
-    * Ability to visualize the field using Cuda/OptiX/OpenGL.
+The two module approach described above will require that the ElVis core, currently implemented as a single dll, be divided into two dlls.
 
-The post-process core extends the pre-process core.  Therefore, the post-process core can be used anywhere a pre-process core can be used.
-
-All plugins will be required to support the same structure.  User who only wish to use the pre-processing capabilities will need to write a pre-process plugin.  Users wishing to use a post-process plugin will need to write a post-process plugin that includes all pre-process functionality.
+All plugins will be required to support the same structure.  Users who only wish to use the pre-processing capabilities will need to write a pre-process plugin.  Users wishing to use a post-process plugin will need to write a post-process plugin that includes all pre-process functionality.
 
 ## Pre-Process Core
 Several options here
@@ -53,7 +45,12 @@ Several options here
  * Create our own class hierarchy for elements.  Customization is through inheritance.
 
 The core will provide the following interface for visualization tools
- * Queries on the model (number of elements, number of elements of each type).
+ * Queries on the model 
+   * Number of elements.
+   * Number of elements of each type.
+   * Faces for a given element
+   * Vertices for a given element or face.
+   * Functional representation of a curved face.
 
 ### Class Hierarchy
 **Mesh** A representation of a mesh.
