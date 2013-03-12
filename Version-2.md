@@ -5,6 +5,7 @@ The primary change in this feature is the separation of ElVis into two portions:
 
 Qt gui will support both.
 
+Pre-processing module is the 
 ### Pre-Process Module
 The primary functionality of the pre-process module is the visualization of and interaction with a high-order finite element mesh.  Supported meshes must have the following characteristics:
   * Consist only of the following element types:
@@ -35,6 +36,8 @@ The post-process module will
 
 ### Project Restructuring
 The two module approach described above will require that the ElVis core, currently implemented as a single dll, be divided into two dlls.
+
+The current data-agnostic approach is desirable, so we should farm out
 
 All plugins will be required to support the same structure.  Users who only wish to use the pre-processing capabilities will need to write a pre-process plugin.  Users wishing to use a post-process plugin will need to write a post-process plugin that includes all pre-process functionality.
 
