@@ -3,7 +3,7 @@ Welcome to the ElVis wiki!
 # ElVis 2.0
 ElVis 2.0 will introduce the ability to visualize and query meshes independently of associated fields.  
 
-[Use Cases](wiki/UseCases)
+[Use Cases](wiki/Use Cases)
 
 [Requirements](wiki/Requirements)
 
