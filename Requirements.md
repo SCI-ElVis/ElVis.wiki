@@ -2,7 +2,7 @@ The current version of ElVis is designed specifically for the pixel-exact visual
 
 The primary change in this feature is the separation of ElVis into two portions: the Pre-Process module, which handles visualization and interaction with a high-order mesh; and a Post-Process module, which handles visualization and interaction with a high-order mesh associated with one or more fields.  This is to accommodate users who wish to examine their meshes without the overhead of creating the Cuda and OptiX code ElVis currently requires.
 
-## Requirements 
+## Requirement List
 1. Separate the core into a pre-process and post-process module.  
   * This supports use case 1 by separating the mesh visualization from solution visualization
 
@@ -14,3 +14,10 @@ The primary change in this feature is the separation of ElVis into two portions:
 
 4. Both the pre-process and post-process core must have the ability to run in server mode, where they receive input commands, perform processing, then provide access to the results.
   * This supports use case 3, where the interaction with the model may not be occurring on the same machine doing the processing.
+
+5.  The core is currently entirely separated from the data representation.  This, unfortunately, does require the plugin developer to implement a significant amount of code.  
+  * The core will natively support data representations involving hexahedra, prisms, tetrahedra, pyramids, quadrilaterals, and triangles.  
+  * For all element types, curved faces and edges will also be supported.  
+  * ElVis will natively support all pre-processing operations involving straight-sided, straight-edged elements.
+  * ElVis will not natively support pre-processing operations on curved elements, nor post-processing field evaluation.  These operations vary by simulation system and must be implemented by the user.
+  * This requirements addressed the needs of Use Case 5. 
