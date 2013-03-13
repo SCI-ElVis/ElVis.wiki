@@ -11,3 +11,6 @@ The primary change in this feature is the separation of ElVis into two portions:
 
 3. The pre-process module must support OpenGL, and must not rely on Cuda or OptiX.
    * This supports use case 2 (using OpenGL to tesselate and display curved faces) and use case 3 (thin client visualization).  This does assume that all thin clients will have the ability to access OpenGL.
+
+4. Both the pre-process and post-process core must have the ability to run in server mode, where they receive input commands, perform processing, then provide access to the results.
+  * This supports use case 3, where the interaction with the model may not be occurring on the same machine doing the processing.
