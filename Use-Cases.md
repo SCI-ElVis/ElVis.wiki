@@ -13,6 +13,13 @@ A user wishes to view the structure of their high-order mesh in ElVis.  This inc
 
 The user will often wish to view the mesh before generating solutions.
 
+### Curved element visualization
+The user wishes to visualize the curved faces and edges of the high-order elements (to, for example, determine if an element is invalid and self-intersects).
+
+1. User selects the face to visualize.
+2. ElVis displays the face as a triangular mesh, using a default level of refinement.
+3. User increases or decreases the refinement level to achieve the desired level of accuracy and performance.
+
 ### Thin-Client Interaction
 A user wishes to view the structure of the high-order mesh in ElVis, but the hardware is not capable of loading the data, or the user wishes to view data hosted on a remote server.  In this mode, visualization commands are sent over a network connection from ElVis to a thin-client that is capable of rendering those commands.
 
