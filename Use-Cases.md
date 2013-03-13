@@ -25,3 +25,6 @@ A user wishes to view the structure of the high-order mesh in ElVis, but the har
 
   * A browser-based approach allows the user to easily connect to a running ElVis process.
   * The user may have limited bandwidth available.
+
+## Post-Processing Support
+Users desire all functionality present in ElVis 1.0 in terms of post-processing functionality.
