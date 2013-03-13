@@ -28,3 +28,6 @@ A user wishes to view the structure of the high-order mesh in ElVis, but the har
 
 ## Post-Processing Support
 Users desire all functionality present in ElVis 1.0 in terms of post-processing functionality.
+
+### Use Case 4: Mesh visualization in Post-Process
+A user wishes to perform mesh visualization on a simulation which consists of a mesh and a field, and is therefore running in the post-process module.  The post-process module contains all of the functionality of the pre-process module, and therefore provides the same interface to the user for mesh visualization.
