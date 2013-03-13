@@ -36,4 +36,6 @@ A user wishes to perform mesh visualization on a simulation which consists of a 
 
 ## Plugin Use Cases
 
-### Use Case 5: A user wants to visualize his mesh in a currently unsupported simulation environment.  A plugin allows this, but the user does not have much programming experience, and will move to a different visualization system if plugin development is too difficult.
+### Use Case 5: Plugin Development 
+
+A user wants to visualize his mesh in a currently unsupported simulation environment.  A plugin allows this, but the user does not have much programming experience, and will move to a different visualization system if plugin development is too difficult.
