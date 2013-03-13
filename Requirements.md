@@ -1,1 +1,13 @@
-* Separate modules.
+The current version of ElVis is designed specifically for the pixel-exact visualization of high-order finite element meshes.  In an attempt to be as broadly applicable as possible, ElVis' core components make few assumptions about the form of the data to be visualized.  This approach is flexible, but introduces significant overhead for the user in terms of code that must be implemented.  In Version 2, we will refactor ElVis to provide more functionality at the expense of being slightly less broad.  
+
+The primary change in this feature is the separation of ElVis into two portions: the Pre-Process module, which handles visualization and interaction with a high-order mesh; and a Post-Process module, which handles visualization and interaction with a high-order mesh associated with one or more fields.  This is to accommodate users who wish to examine their meshes without the overhead of creating the Cuda and OptiX code ElVis currently requires.
+
+## Requirements 
+1. Separate the core into a pre-process and post-process module.  
+  * This supports use case 1 by separating the mesh visualization from solution visualization
+
+2. The post-process module must logically extend the pre-process module.
+   * This supports use case 4 to allow the post-process module to perform all activities supported by the pre-process module.
+
+3. The pre-process module must support OpenGL, and must not rely on Cuda or OptiX.
+   * This supports use case 2 (using OpenGL to tesselate and display curved faces) and use case 3 (thin client visualization).  This does assume that all thin clients will have the ability to access OpenGL.
