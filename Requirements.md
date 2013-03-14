@@ -10,7 +10,7 @@ The primary change in this feature is the separation of ElVis into two portions:
    * This supports use case 4 to allow the post-process module to perform all activities supported by the pre-process module.
 
 3. The pre-process module must support OpenGL, and must not rely on Cuda or OptiX.
-   * This supports use case 2 (using OpenGL to tesselate and display curved faces) and use case 3 (thin client visualization).  This does assume that all thin clients will have the ability to access OpenGL.
+   * This supports use case 2 (using OpenGL to tessellate and display curved faces) and use case 3 (thin client visualization).  This does assume that all thin clients will have the ability to access OpenGL.
 
 4. Both the pre-process and post-process core must have the ability to run in server mode, where they receive input commands, perform processing, then provide access to the results.
   * This supports use case 3, where the interaction with the model may not be occurring on the same machine doing the processing.
@@ -20,4 +20,4 @@ The primary change in this feature is the separation of ElVis into two portions:
   * For all element types, curved faces and edges will also be supported.  
   * ElVis will natively support all pre-processing operations involving straight-sided, straight-edged elements.
   * ElVis will not natively support pre-processing operations on curved elements, nor post-processing field evaluation.  These operations vary by simulation system and must be implemented by the user.
-  * This requirements addressed the needs of Use Case 5. 
+  * This requirement addresses the needs of Use Case 5. 
