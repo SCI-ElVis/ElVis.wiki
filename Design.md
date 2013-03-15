@@ -12,15 +12,29 @@ Data will be provided to ElVis through the use of inheritance.  ElVis defines a 
 
 The pre-processing core will consist of the following class structure.  All classes are abstract base classes.  We require that all plugins provide the appropriate subclasses for their data.
 
-**Element** - abstract base class representing an arbitrary element.  
+**IElement** - abstract base class representing an arbitrary element.  
  * Query number of vertices [virtual]
  * Point in element [virtual]
+ * Query vertex value [virtual]
 
-**TwoDElement** - abstract base class that inherits from **Element**
+**ITwoDElement** - abstract base class that inherits from **Element**
+ * Query number of edges [virtual]
 
-**Triangle** - abstract base class that inherits from **TwoDElement**.
+**ITriangle** - abstract base class that inherits from **TwoDElement**.
+ * Query number of edges [virtual, overriden]
 
+**ICurvedTriangle** - abstract base class that inherits from **TwoDElement**.  
+ * Query number of edges [virtual, overriden]
+
+**IPlanarTriangle** - abstract base class that inherits from **TwoDElement**.
+  * Query number of edges [virtual, overriden]
+
+**Triangle** - concrete class that inherits from **IPlanarTriangle**.  Full implementation of planar, straight-edged triangles.
+  
 **Quadrilateral** - abstract base class that inherits from **TwoDElement**
+ * Query number of edges [virtual, overriden]
+ * 
+
 
 **ThreeDElement** - abstract base class that inherits from **Element**.
 
