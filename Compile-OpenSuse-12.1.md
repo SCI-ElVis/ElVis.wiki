@@ -52,16 +52,10 @@ When you are done installing the software, update your PATH variable in your log
 
 You will also need to modify /etc/ld.so.conf to update how OpenSUSE finds shared libraries.  Mine looks like this:
 
-`/usr/local/lib64
-
-/usr/local/lib
-
-include /etc/ld.so.conf.d/*.conf
-
-/usr/local/cuda/lib64
-
-/usr/local/cuda/lib
-
-/home/bnelson/dev/ElVis/master/build/dist/bin
-
-/home/bnelson/NVIDIA-OptiX-SDK-2.5.1-linux64/lib64`
+    /usr/local/lib64
+    /usr/local/lib
+    include /etc/ld.so.conf.d/*.conf
+    /usr/local/cuda/lib64
+    /usr/local/cuda/lib
+    /home/bnelson/dev/ElVis/master/build/dist/bin
+    /home/bnelson/NVIDIA-OptiX-SDK-2.5.1-linux64/lib64`
