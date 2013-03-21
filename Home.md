@@ -1,7 +1,7 @@
 Welcome to the ElVis wiki!
 
 # Compiling
-Step-by-step guide for compiling on OpenSuse 12.1 [here](wiki/Compile/OpenSuse121)
+Step-by-step guide for compiling on OpenSuse 12.1 [here](wiki/CompileOpenSuse121)
 
 # ElVis 2.0
 ElVis 2.0 will introduce the ability to visualize and query meshes independently of associated fields.  
