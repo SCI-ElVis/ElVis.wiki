@@ -59,3 +59,16 @@ You will also need to modify /etc/ld.so.conf to update how OpenSUSE finds shared
     /usr/local/cuda/lib
     /home/bnelson/dev/ElVis/master/build/dist/bin
     /home/bnelson/NVIDIA-OptiX-SDK-2.5.1-linux64/lib64`
+
+## Compiling ElVis
+First, clone ElVis from GitHub:
+
+> bnelson@linux-7lik:~/dev/ElVis/master> git clone https://github.com/hotblack17/ElVis.git src
+
+Next, run cmake.  You will need to specify the location of OptiX in OptiX_INSTALL_DIR, and the location of the Cuda SDK in CUDA_SDK_ROOT_DIR.
+
+![cmake](http://www.cs.utah.edu/~bnelson/ElVis/cmake.png)
+
+After generating, build and install ElVis with 
+
+> make install
