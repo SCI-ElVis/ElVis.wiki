@@ -24,6 +24,7 @@ This should break you out of your desktop and display a command prompt.  You may
 Next, go to the directory with the driver and execute the installer.
 
 > cd Downloads
+
 > ./NVIDIA-Linux-x86_64-310.40.run
 
 This may prompt you about disabling the Nouveau kernel driver by allowing the installer to change some settings in a modprobe directory.  Allow the installer to do this and reboot.  Then restart the installer.
@@ -37,6 +38,7 @@ When the installer is completed, you may return to your desktop with the command
 ## Other required software
 You will need Qt and cmake as well.  These can be installed with the package manager.
 > sudo zypper install cmake-gui
+
 > sudo zypper install libqt4-devel
 
 ## OptiX and Cuda
@@ -51,9 +53,15 @@ When you are done installing the software, update your PATH variable in your log
 You will also need to modify /etc/ld.so.conf to update how OpenSUSE finds shared libraries.  Mine looks like this:
 
 `/usr/local/lib64
+
 /usr/local/lib
+
 include /etc/ld.so.conf.d/*.conf
+
 /usr/local/cuda/lib64
+
 /usr/local/cuda/lib
+
 /home/bnelson/dev/ElVis/master/build/dist/bin
+
 /home/bnelson/NVIDIA-OptiX-SDK-2.5.1-linux64/lib64`
