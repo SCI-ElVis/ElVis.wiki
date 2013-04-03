@@ -9,15 +9,15 @@ The primary change in this feature is the separation of ElVis into two portions:
 2. The post-process module must logically extend the pre-process module.
    * This supports use case 4 to allow the post-process module to perform all activities supported by the pre-process module.
 
-3. The pre-process module must support OpenGL, and must not rely on Cuda or OptiX.
-   * This supports use case 2 (using OpenGL to tessellate and display curved faces) and use case 3 (thin client visualization).  This does assume that all thin clients will have the ability to access OpenGL.
+3. The pre- and post-process module must support arbitrary viewports.
+   * ElVis will expand into supporting both desktop and remote clients.  ElVis must be capable of sending a bitmap representation of the scene to support clients that don't have native OptiX, Cuda, or OpenGL support.
 
 4. Both the pre-process and post-process core must have the ability to run in server mode, where they receive input commands, perform processing, then provide access to the results.
   * This supports use case 3, where the interaction with the model may not be occurring on the same machine doing the processing.
 
 5.  The core is currently entirely separated from the data representation.  This, unfortunately, does require the plugin developer to implement a significant amount of code.  
-  * The core will natively support data representations involving hexahedra, prisms, tetrahedra, pyramids, quadrilaterals, and triangles.  
+  * The core will create a visualization-optimized, polynomial-based representation of both fields and geometry.  Natively support data representations involving hexahedra, prisms, tetrahedra, pyramids, quadrilaterals, and triangles.
   * For all element types, curved faces and edges will also be supported.  
+  * A separate model-conversion utility will allow users to convert models from their native format to ElVis' internal format.
   * ElVis will natively support all pre-processing operations involving straight-sided, straight-edged elements.
-  * ElVis will not natively support pre-processing operations on curved elements, nor post-processing field evaluation.  These operations vary by simulation system and must be implemented by the user.
   * This requirement addresses the needs of Use Case 5. 
