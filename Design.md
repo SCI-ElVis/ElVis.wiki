@@ -1,5 +1,9 @@
 This page discusses the code design for ElVis 2.0.
 
+# Polynomial Representation
+***
+Evaluation of the polynomials can be a significant bottleneck in the visualization process, especially for higher-order fields.  An open question is which polynomial representation is best suited for evaluation in OptiX and Cuda, and can we convert arbitrary polynomial bases to this representation with low numerical error?
+
 # Core
 ***
 The core will be separated into two separate shared libraries.
